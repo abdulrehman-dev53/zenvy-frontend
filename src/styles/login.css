@@ -1,0 +1,249 @@
+/* ============================================================
+   LOGIN PAGE — Clean Minimal (Apple-style)
+   Colors: White #FFFFFF | Gray #F1F5F9 | Blue #0EA5E9
+           Text #0F172A | Black Btn #111827
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+/* ── PAGE LAYOUT ── */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F1F5F9;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── BACKGROUND DECORATION ── */
+.login-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 25% 35%, rgba(14, 165, 233, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 70%, rgba(99, 102, 241, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Decorative circles */
+.login-bg::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  border: 1px solid rgba(14, 165, 233, 0.1);
+}
+
+.login-bg::after {
+  content: '';
+  position: absolute;
+  bottom: -80px;
+  left: -80px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 1px solid rgba(14, 165, 233, 0.08);
+}
+
+/* ── CARD WRAPPER ── */
+.login-card {
+  width: 440px;
+  perspective: 1200px;
+  z-index: 1;
+}
+
+/* ── 3D FLIP INNER ── */
+.card-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  width: 100%;
+}
+
+/* ── CARD FACE (shared) ── */
+.card-face {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 2.5rem;
+  backface-visibility: hidden;
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.06),
+    0 8px 32px rgba(15, 23, 42, 0.08);
+}
+
+/* Back face flipped */
+.card-back {
+  transform: rotateY(180deg);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+/* ── LOGO ── */
+.login-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: #0F172A;
+  margin-bottom: 0.2rem;
+  letter-spacing: -0.5px;
+}
+
+.login-logo span {
+  color: #0EA5E9;
+}
+
+/* ── TAGLINE ── */
+.login-tagline {
+  font-size: 0.8rem;
+  color: #94A3B8;
+  margin-bottom: 1.75rem;
+  font-weight: 400;
+}
+
+/* ── TITLE ── */
+.login-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 1.5rem;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── FORM FIELDS ── */
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 0.4rem;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.field input,
+.styled-select {
+  width: 100%;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  color: #0F172A;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+.field input::placeholder {
+  color: #CBD5E1;
+}
+
+.field input:focus,
+.styled-select:focus {
+  border-color: #0EA5E9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+  background: #FFFFFF;
+}
+
+.styled-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394A3B8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 2.25rem;
+}
+
+/* ── SUBMIT BUTTON ── */
+.login-btn {
+  width: 100%;
+  padding: 0.875rem;
+  background: #111827;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 0.75rem;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.login-btn:hover {
+  background: #1F2937;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(17, 24, 39, 0.25);
+}
+
+.login-btn:active {
+  transform: translateY(0);
+}
+
+/* ── TOGGLE TEXT ── */
+.toggle-text {
+  text-align: center;
+  font-size: 0.82rem;
+  color: #94A3B8;
+  margin-top: 1.25rem;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.toggle-link {
+  color: #0EA5E9;
+  cursor: pointer;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+
+.toggle-link:hover {
+  color: #0284C7;
+  text-decoration: underline;
+}
+
+/* ── DIVIDER (optional use) ── */
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  color: #CBD5E1;
+  font-size: 0.75rem;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #E2E8F0;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  .login-card {
+    width: 100%;
+    padding: 0 1rem;
+  }
+
+  .card-face {
+    padding: 2rem 1.5rem;
+    border-radius: 16px;
+  }
+
+  .login-logo {
+    font-size: 1.6rem;
+  }
+}
