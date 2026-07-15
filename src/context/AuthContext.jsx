@@ -15,7 +15,9 @@ export function AuthProvider({ children }) {
     }
   });
 
-  const [token, setToken] = useState(() => localStorage.getItem("token") || null);
+  const [token, setToken] = useState((
+    
+  ) => localStorage.getItem("token") || null);
 
   // ── Login: user + token save karo, phir cart sync
   const login = useCallback(async (userData, tokenValue) => {
